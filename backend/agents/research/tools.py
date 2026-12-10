@@ -20,7 +20,7 @@ def rag_search(
     """
     file_ids = [
         file["file_id"] ##this is used to get the file ids from the state 
-        for file in state["files"]
+        for file in state.get("files", [])
     ]
 
     if not file_ids:

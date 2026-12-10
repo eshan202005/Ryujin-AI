@@ -4,6 +4,9 @@ import streamlit as st
 
 from utils.helpers import show_logo
 from utils.api import upload_file
+from utils.api import APIError
+from requests.exceptions import RequestException
+from utils.conversation import open_conversation
 
 
 def render_sidebar():
@@ -20,6 +23,7 @@ def render_sidebar():
 
         if st.button("＋ New chat", use_container_width=True, type="primary"):
             st.session_state.current_thread = None
+            st.session_state.pop("document_uploader", None)
             st.rerun()
 
     st.markdown('<div class="sidebar-section">CONVERSATIONS</div>', unsafe_allow_html=True)
@@ -41,7 +45,11 @@ def render_sidebar():
                 type="primary" if thread_id == st.session_state.current_thread else "secondary",
                 icon=":material/chat_bubble_outline:",
             ):
-                st.session_state.current_thread = thread_id
+                try:
+                    open_conversation(thread_id)
+                except APIError as error:
+                    st.error(str(error))
+                    continue
                 st.rerun()
 
     current_thread = st.session_state.current_thread
@@ -64,15 +72,22 @@ def render_sidebar():
                 use_container_width=True,
                 key="upload_document_button",
             ):
-                with st.spinner("Processing document..."):
-                    result = upload_file(uploaded_file, current_thread)
-                    conversation["files"].append(
-                        {
-                            "file_id": result["file_id"],
-                            "filename": result["filename"],
-                            "file_type": result["file_type"],
-                        }
-                    )
+                try:
+                    with st.spinner("Processing document..."):
+                        result = upload_file(
+                            uploaded_file, current_thread,
+                            access_token=st.session_state.auth_session["access_token"],
+                        )
+                        conversation["files"].append(
+                            {
+                                "file_id": result["file_id"],
+                                "filename": result["filename"],
+                                "file_type": result["file_type"],
+                            }
+                        )
+                except (APIError, RequestException) as error:
+                    st.error(str(error))
+                    return
                 st.success("Document uploaded!")
                 st.rerun()
 

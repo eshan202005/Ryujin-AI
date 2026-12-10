@@ -1,56 +1,23 @@
 from langchain_core.tools import tool
 from backend.agents.search import search_tool
-from langchain_experimental.utilities import PythonREPL
 
 
-# --------------------------------------------------
-# Python Execution Tool
-# --------------------------------------------------
-
-python_repl = PythonREPL()
+# Host execution could read backend credentials and bypass ownership checks.
+# Reconnect execution only through a per-run sandbox with no backend secrets
+# or shared filesystem. Code generation and web search remain available.
+EXECUTION_UNAVAILABLE = (
+    "Server execution is unavailable until an isolated execution sandbox is configured. "
+    "No code or command was run. Provide code and instructions for the user to run locally."
+)
 
 
 @tool
 def python_execution(code: str) -> str:
-    """0 
-    Execute Python code and return the output.
+    """Request Python verification; execution currently requires an isolated sandbox."""
+    return EXECUTION_UNAVAILABLE
 
-    Use this to verify Python code, test logic,
-    or investigate Python errors.
-    """
-
-    return python_repl.run(code)
-
-
-# --------------------------------------------------
-# Test Execution Tool
-# --------------------------------------------------
 
 @tool
 def run_tests(test_command: str) -> str:
-    """
-    Run a test command and return the test output.
-
-    Use this to verify whether code passes its tests.
-    """
-
-    import subprocess
-
-    result = subprocess.run(
-        test_command,
-        shell=True,
-        capture_output=True,
-        text=True,
-    )
-
-    return (
-        f"STDOUT:\n{result.stdout}\n"
-        f"STDERR:\n{result.stderr}\n"
-        f"RETURN CODE: {result.returncode}"
-    )
-
-
-# --------------------------------------------------
-# Web Search Tool
-# --------------------------------------------------
-
+    """Request test execution; server shell execution is currently unavailable."""
+    return EXECUTION_UNAVAILABLE

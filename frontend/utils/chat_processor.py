@@ -40,10 +40,17 @@ def process_pending_prompt():
                     message=prompt,
                     thread_id=conversation["thread_id"],
                     on_status=show_status,
+                    access_token=st.session_state.auth_session["access_token"],
                 )
             )
 
         conversation["messages"].append({"role": "assistant", "content": response})
+        # Keep the active chat at the top; Neon records its activity on requests.
+        thread_id = conversation["thread_id"]
+        st.session_state.conversations = {
+            thread_id: conversation,
+            **{key: value for key, value in st.session_state.conversations.items() if key != thread_id},
+        }
         status.update(label="Response ready", state="complete", expanded=False)
     except (RequestException, RuntimeError, ValueError) as error:
         status.update(label="Response interrupted", state="error", expanded=True)

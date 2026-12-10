@@ -1,0 +1,44 @@
+/* Scoped to the sign-in page so the existing chat layout stays familiar. */
+.stMain:has(.st-key-auth_screen) .stMainBlockContainer {
+    max-width: 1220px !important;
+    padding-top: clamp(2rem, 8vh, 6rem) !important;
+}
+.stApp:has(.st-key-auth_screen) [data-testid="stSidebar"],
+.stApp:has(.st-key-auth_screen) [data-testid="stSidebarCollapsedControl"] { display: none; }
+.st-key-auth_screen { padding-bottom: 2rem; }
+.auth-brand { color: #eee4f7; font-size: 1.05rem; font-weight: 750; letter-spacing: .12em; margin: .8rem 0 2.4rem; }
+.auth-brand span { color: #c295e6; }
+.auth-eyebrow, .auth-panel-eyebrow { color: #bf99dc; font-size: .65rem; font-weight: 650; letter-spacing: .16em; }
+h1.auth-headline { font-family: Georgia, serif; font-size: clamp(2.6rem, 5vw, 4.6rem) !important; line-height: 1.07; letter-spacing: -.045em; margin: 1rem 0 1.4rem !important; }
+.auth-description { color: #c6b8d2; font-size: 1rem; line-height: 1.85; }
+.auth-capabilities { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.7rem; }
+.auth-capabilities span { color: #dcc9ec; border: 1px solid #51355f; border-radius: 999px; padding: .4rem .75rem; font-size: .76rem; background: rgba(37, 23, 48, .7); }
+.st-key-auth_panel { border: 1px solid rgba(190, 142, 225, .3); border-radius: 24px; padding: clamp(1.4rem, 3vw, 2.2rem); background: linear-gradient(145deg, rgba(37, 23, 49, .97), rgba(17, 12, 25, .97)); box-shadow: 0 22px 80px rgba(0, 0, 0, .24); }
+.st-key-auth_panel h2 { font-family: Georgia, serif; font-size: 1.8rem; font-weight: 500; line-height: 1.25; letter-spacing: -.025em; margin: .7rem 0 .25rem; }
+.st-key-auth_panel [data-testid="stForm"] { border: 0; padding: .7rem 0 0; }
+.st-key-auth_panel [data-baseweb="input"],
+.st-key-auth_panel [data-testid="stTextInputRootElement"] { background: #140e1d; border: 1px solid #533961; border-radius: 10px; }
+.st-key-auth_panel input { min-height: 44px; background: transparent; color: #f4eafa; }
+.st-key-auth_panel [data-baseweb="input"]:focus-within,
+.st-key-auth_panel [data-testid="stTextInputRootElement"]:focus-within { border-color: #c698e9; box-shadow: 0 0 0 3px rgba(179, 117, 221, .13); }
+.st-key-auth_panel [data-testid="stFormSubmitButton"] button { min-height: 46px; border-radius: 11px; background: linear-gradient(110deg, #ab6bdf, #7b43b5); border: 1px solid #b47ddd; color: white; margin-top: .5rem; }
+.st-key-auth_panel [data-testid="stFormSubmitButton"] button:hover:not(:disabled) { background: linear-gradient(110deg, #bc83ea, #9258c8); transform: none; }
+.st-key-auth_panel [role="tab"] { color: #c5b3d3; }
+.st-key-auth_panel [role="tab"][aria-selected="true"] { color: #d6acef; }
+.st-key-auth_panel [data-baseweb="tab-highlight"],
+.st-key-auth_panel .react-aria-SelectionIndicator { background-color: #b87be2 !important; }
+.st-key-auth_panel [data-testid="stHeadingWithActionElements"] a { display: none; }
+.st-key-auth_screen h1 a { display: none; }
+.auth-footnote { border-top: 1px solid #3e2a4c; margin-top: 1.2rem; padding-top: 1rem; color: #ba9ecd; font-size: .78rem; }
+.st-key-sidebar_account { border-top: 1px solid #3d294b; margin-top: .8rem; padding-top: .75rem; }
+.st-key-sidebar_account [data-testid="stText"] { font-size: .78rem; color: #d8c8e5; overflow-wrap: anywhere; white-space: normal; }
+@media (max-width: 760px) {
+    .st-key-auth_screen [data-testid="stHorizontalBlock"] { flex-direction: column; }
+    .st-key-auth_screen [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; min-width: 0 !important; }
+    .stMain:has(.st-key-auth_screen) .stMainBlockContainer { padding-top: 1.5rem !important; }
+    .st-key-auth_screen [data-testid="stImage"] img { max-width: 56px !important; }
+    .auth-brand { margin: .4rem 0 .8rem; }
+    h1.auth-headline { font-size: 2.3rem !important; margin: .6rem 0 .8rem !important; }
+    .auth-description { font-size: .88rem; line-height: 1.6; }
+    .auth-capabilities { display: none; }
+}

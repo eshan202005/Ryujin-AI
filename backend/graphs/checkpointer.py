@@ -1,6 +1,4 @@
-import asyncio
 import os
-import threading
 
 from dotenv import load_dotenv
 from langgraph.checkpoint.base import BaseCheckpointSaver
@@ -80,31 +78,12 @@ async def close_checkpointer():
     await _pool.close()
 
 
-# The local Streamlit history loader uses a synchronous entry point. Its
-# database operations run together on this dedicated loop in that process.
+def get_connection_pool():
+    """Share the backend's existing Neon connections with conversation queries.
 
-_ASYNC_LOOP = (
-    asyncio.SelectorEventLoop() if os.name == "nt" else asyncio.new_event_loop()
-)
-
-_ASYNC_THREAD = threading.Thread(
-    target=_ASYNC_LOOP.run_forever,
-    daemon=True,
-)
-
-_ASYNC_THREAD.start()
-
-def run_async(coro):
-    async def run_with_checkpointer():
-        try:
-            await initialize_checkpointer()
-        except BaseException:
-            coro.close()
-            raise
-        return await coro
-
-    return asyncio.run_coroutine_threadsafe(
-        run_with_checkpointer(),
-        _ASYNC_LOOP,
-    ).result()
+    Streamlit now loads history through FastAPI, not direct database access.
+    """
+    if not _initialized:
+        raise RuntimeError("Initialize the database before accessing conversations.")
+    return _pool
 

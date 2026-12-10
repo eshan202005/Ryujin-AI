@@ -14,7 +14,7 @@ ASSETS_DIR = BASE_DIR / "assets"
 
 BACKGROUND_IMAGE = ASSETS_DIR / "background.jpg"
 
-LOGO_IMAGE = ASSETS_DIR / "logo.png"
+LOGO_IMAGE = ASSETS_DIR / "ryujin-logo.png"
 
 STYLE_DIR = BASE_DIR / "styles"
 
@@ -36,6 +36,7 @@ def load_css():
         "input.css",
         "animations.css",
         "polish.css",
+        "auth.css",
     ]
 
     css = ""

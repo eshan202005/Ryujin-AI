@@ -2,11 +2,61 @@ import os
 import json
 
 import requests
+from dotenv import load_dotenv
+from pathlib import Path
+
+load_dotenv(Path(__file__).resolve().parents[2] / ".env")
 
 BASE_URL = os.getenv("RYUJIN_API_URL", "http://127.0.0.1:8001").rstrip("/")
 
 
-def stream_chat(message: str, thread_id: str, on_status=None):
+class APIError(RuntimeError):
+    pass
+
+
+def _check_response(response):
+    if response.ok:
+        return
+    if response.status_code == 401:
+        message = "Your sign-in has expired. Sign out and sign in again."
+    elif response.status_code == 404:
+        message = "This conversation is unavailable for your account."
+    elif response.status_code == 413:
+        message = "Choose a PDF smaller than 10 MB."
+    else:
+        message = "Ryujin could not complete this request. Please try again."
+    raise APIError(message)
+
+
+def _conversation_request(method, path, access_token, **kwargs):
+    try:
+        response = requests.request(
+            method, f"{BASE_URL}/conversations{path}",
+            headers={"Authorization": f"Bearer {access_token}"},
+            timeout=(10, 30), **kwargs,
+        )
+    except requests.RequestException:
+        raise APIError("Could not reach Ryujin to load or save your chats. Please try again.") from None
+    _check_response(response)
+    try:
+        return response.json()
+    except ValueError:
+        raise APIError("Ryujin returned an unexpected conversation response.") from None
+
+
+def list_conversations(access_token):
+    return _conversation_request("GET", "", access_token)
+
+
+def create_conversation(title, access_token):
+    return _conversation_request("POST", "", access_token, json={"title": title})
+
+
+def get_conversation(thread_id, access_token):
+    return _conversation_request("GET", f"/{thread_id}", access_token)
+
+
+def stream_chat(message: str, thread_id: str, on_status=None, access_token=None):
     with requests.post(
         f"{BASE_URL}/chat/stream",
         json={
@@ -15,10 +65,11 @@ def stream_chat(message: str, thread_id: str, on_status=None):
             "include_status": on_status is not None,
         },
         stream=True,
+        headers={"Authorization": f"Bearer {access_token}"} if access_token else {},
         timeout=(15, 180),
     ) as response:
 
-        response.raise_for_status()
+        _check_response(response)
 
         # Preserve compatibility while Render and Streamlit update separately.
         if "application/x-ndjson" not in response.headers.get("Content-Type", ""):
@@ -47,7 +98,7 @@ def stream_chat(message: str, thread_id: str, on_status=None):
             raise RuntimeError("The connection ended before the response completed. Please try again.")
 
 
-def upload_file(file, thread_id: str):
+def upload_file(file, thread_id: str, access_token=None):
 
     response = requests.post(
         f"{BASE_URL}/files/upload",
@@ -61,8 +112,10 @@ def upload_file(file, thread_id: str):
                 file.type,
             )
         },
+        headers={"Authorization": f"Bearer {access_token}"} if access_token else {},
+        timeout=(15, 180),
     )
 
-    response.raise_for_status()
+    _check_response(response)
 
     return response.json()# GETS THE RESPONSE

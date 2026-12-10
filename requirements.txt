@@ -1,10 +1,12 @@
 # API server
 fastapi
 uvicorn[standard]
+python-multipart
 
 # Streamlit frontend and HTTP client
 streamlit
 requests
+httpx
 
 # LangChain and LangGraph workflows
 langchain-core

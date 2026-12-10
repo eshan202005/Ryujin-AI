@@ -3,7 +3,10 @@ import logging
 
 from langchain_core.messages import HumanMessage
 
-from backend.graphs.main_graph import main_graph
+def get_graph():
+    # Route/ownership tests can run without loading models or the vector store.
+    from backend.graphs.main_graph import main_graph
+    return main_graph
 
 logger = logging.getLogger(__name__)
 
@@ -59,7 +62,7 @@ async def chat(message: str, thread_id: str) -> str:
         }
     }
 
-    result = await main_graph.ainvoke(
+    result = await get_graph().ainvoke(
         {
             "messages": [
                 HumanMessage(content=message)
@@ -90,7 +93,7 @@ async def _stream_chat(message: str, thread_id: str, include_status: bool):
         }
     }
 
-    async for chunk in main_graph.astream(
+    async for chunk in get_graph().astream(
         {
             "messages": [
                 HumanMessage(content=message)
