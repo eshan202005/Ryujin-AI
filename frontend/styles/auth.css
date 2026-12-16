@@ -17,15 +17,23 @@
 .auth-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-bottom: 1.8rem; color: #f7f4ff; font: 700 clamp(2.8rem, 4.5vw, 4.25rem) "Geist", sans-serif; letter-spacing: -.045em; line-height: 1.1; }
 .auth-wordmark img { width: 100%; max-width: 540px; height: auto; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 8px 24px #a35bf448); animation: ryujin-float 5s ease-in-out infinite; }
 .auth-wordmark > div { white-space: nowrap; }
-/* Keep the name centered immediately beneath the full dragon silhouette. */
+/* Let the head lead the mark, with the name beginning beneath its neck. */
 .st-key-auth_screen .auth-wordmark {
     width: 100%;
     max-width: 540px;
     align-items: center;
     gap: .15rem;
-    text-align: center;
+    text-align: left;
 }
-.st-key-auth_screen .auth-wordmark img { display: block; }
+.st-key-auth_screen .auth-wordmark > div {
+    width: 100%;
+    padding-left: 28%;
+}
+.st-key-auth_screen .auth-wordmark img {
+    display: block;
+    position: relative;
+    left: -12px;
+}
 @keyframes ryujin-float {
     0%, 100% { transform: translateY(0); filter: drop-shadow(0 6px 18px #a35bf438); }
     50% { transform: translateY(-5px); filter: drop-shadow(0 10px 28px #b078f578); }
@@ -76,7 +84,7 @@ h1.auth-headline { font-family: "Geist", sans-serif; font-size: clamp(2.3rem, 3.
 .st-key-sidebar_account [data-testid="stText"] { font-size: .78rem; color: #d8c8e5; overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 700px) {
     .stMain:has(.st-key-auth_screen) .stMainBlockContainer { padding: 1.3rem 1.2rem 2rem !important; max-width: 520px !important; }
-    .auth-wordmark { flex-direction: column; align-items: flex-start; gap: .9rem; font-size: clamp(2.4rem, 10vw, 3.3rem); margin-bottom: 1rem; }
+    .auth-wordmark { flex-direction: column; align-items: flex-start; gap: .9rem; font-size: clamp(1.8rem, 8.2vw, 3rem); margin-bottom: 1rem; }
     .auth-wordmark img { width: 100%; max-width: 430px; height: auto; }
     .auth-feature-list, .auth-intro-footer { display: none; }
     .st-key-auth_screen [data-testid="stHorizontalBlock"] { flex-direction: column; gap: 1.6rem; }
