@@ -6,7 +6,7 @@ from utils.auth import (
     AuthError, auth_configured, refresh_session, sign_in, sign_out, sign_up,
     start_session,
 )
-from utils.helpers import show_logo
+from utils.helpers import LOGO_IMAGE, _image_to_base64
 
 
 def _submit(email, password, confirmation=None):
@@ -36,21 +36,33 @@ def _submit(email, password, confirmation=None):
 def render_auth():
     """Show the entrance to Ryujin. No chat history is loaded before login."""
     with st.container(key="auth_screen"):
-        intro, form = st.columns([1.1, 1], gap="large", vertical_alignment="center")
+        logo = (
+            f'<img src="data:image/png;base64,{_image_to_base64(LOGO_IMAGE)}" alt="Ryujin dragon">'
+            if LOGO_IMAGE.exists() else '<span aria-hidden="true">✦</span>'
+        )
+        intro, form = st.columns([1, 1], gap="large", vertical_alignment="center")
         with intro:
-            show_logo(width=84)
+            st.markdown(
+                f'<div class="auth-wordmark">{logo}'
+                '<div>RYUJIN <span class="auth-wordmark-ai">AI</span></div></div>',
+                unsafe_allow_html=True,
+            )
             st.markdown('''
-<div class="auth-brand">RYUJIN <span>AI</span></div>
-<div class="auth-eyebrow">YOUR NEXT IDEA STARTS HERE</div>
-<h1 class="auth-headline">Make room<br>for possibility.</h1>
-<p class="auth-description">A question to explore. A document to understand.<br>A thought worth turning into something.</p>
-<div class="auth-capabilities"><span>Research</span><span>Code</span><span>Write</span><span>Document chat</span></div>
+<div class="auth-eyebrow"><span></span> YOUR SPACE TO THINK BIGGER</div>
+<h1 class="auth-headline">Good ideas<br>start with <em>a spark.</em></h1>
+<p class="auth-description">Meet your thinking partner. Explore a question, untangle<br class="auth-desktop-break"> a problem, or turn the first draft into something great.</p>
+<div class="auth-feature-list">
+<div><span class="auth-feature-icon">✧</span><div><strong>Follow your curiosity</strong><p>Research, write, and code in one conversation.</p></div></div>
+<div><span class="auth-feature-icon">▤</span><div><strong>Bring your own context</strong><p>Upload a PDF. Find the answers inside.</p></div></div>
+<div><span class="auth-feature-icon">↗</span><div><strong>Pick up where you left off</strong><p>Your conversations, saved to your account.</p></div></div>
+</div>
+<div class="auth-intro-footer">BUILT FOR THE WAY YOUR MIND WORKS.</div>
 ''', unsafe_allow_html=True)
         with form:
             with st.container(key="auth_panel"):
-                st.markdown('<div class="auth-panel-eyebrow">WELCOME TO YOUR WORKSPACE</div>', unsafe_allow_html=True)
-                st.markdown("## A little curiosity goes a long way.")
-                st.caption("Sign in to Ryujin, or create an account to get started.")
+                st.markdown('<div class="auth-panel-eyebrow">YOUR PERSONAL AI WORKSPACE</div>', unsafe_allow_html=True)
+                st.markdown("## Welcome to Ryujin")
+                st.caption("A fresh thought, or right where you left off.")
                 notice = st.session_state.pop("auth_notice", None)
                 if notice:
                     st.info(notice)
@@ -62,7 +74,7 @@ def render_auth():
                     with st.form("login_form", clear_on_submit=True):
                         email = st.text_input("Email address", placeholder="you@example.com", key="login_email")
                         password = st.text_input("Password", type="password", placeholder="Your password", key="login_password")
-                        submitted = st.form_submit_button("Sign in →", type="primary", use_container_width=True, disabled=not configured)
+                        submitted = st.form_submit_button("Continue →", type="primary", use_container_width=True, disabled=not configured)
                     if submitted:
                         _submit(email, password)
                 with register:
@@ -74,8 +86,8 @@ def render_auth():
                     if submitted:
                         _submit(email, password, confirmation)
                     st.caption("After signup, check your email for a confirmation link.")
-                st.markdown('<div class="auth-footnote">One workspace. Many possibilities.</div>', unsafe_allow_html=True)
-                st.caption("Sign-in currently lasts for this page session. Refreshing the page requires signing in again.")
+                st.markdown('<div class="auth-footnote"><span>◇</span> Your space. Your conversations.</div>', unsafe_allow_html=True)
+                st.caption("After refreshing, sign in again to return to your saved chats.")
 
 
 def require_sign_in():
