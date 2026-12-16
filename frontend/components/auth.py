@@ -51,15 +51,12 @@ def render_auth():
                 unsafe_allow_html=True,
             )
             st.markdown('''
-<div class="auth-eyebrow"><span></span> YOUR SPACE TO THINK BIGGER</div>
-<h1 class="auth-headline">Good ideas<br>start with <em>a spark.</em></h1>
-<p class="auth-description">Meet your thinking partner. Explore a question, untangle<br class="auth-desktop-break"> a problem, or turn the first draft into something great.</p>
-<div class="auth-feature-list">
-<div><span class="auth-feature-icon">✧</span><div><strong>Follow your curiosity</strong><p>Research, write, and code in one conversation.</p></div></div>
-<div><span class="auth-feature-icon">▤</span><div><strong>Bring your own context</strong><p>Upload a PDF. Find the answers inside.</p></div></div>
-<div><span class="auth-feature-icon">↗</span><div><strong>Pick up where you left off</strong><p>Your conversations, saved to your account.</p></div></div>
+<div class="auth-intro-copy">
+<div class="auth-eyebrow"><span></span> YOUR PERSONAL THINKING PARTNER</div>
+<h1 class="auth-headline">A little curiosity.<br><em>Endless possibility.</em></h1>
+<p class="auth-description">Explore an idea, write something great, or find answers in your documents. Pick up right where you left off.</p>
+<div class="auth-capabilities"><span>Research</span><span>Code</span><span>Write</span><span>Document chat</span></div>
 </div>
-<div class="auth-intro-footer">BUILT FOR THE WAY YOUR MIND WORKS.</div>
 ''', unsafe_allow_html=True)
         with form:
             with st.container(key="auth_panel"):

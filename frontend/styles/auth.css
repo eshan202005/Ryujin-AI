@@ -14,25 +14,25 @@
 .st-key-auth_screen [data-testid="stVerticalBlock"] { gap: 1rem !important; }
 /* Equal desktop columns with the brand anchored in the left half. */
 .st-key-auth_screen > [data-testid="stVerticalBlock"] > [data-testid="stHorizontalBlock"] { gap: clamp(2rem, 6vw, 5rem); }
-.auth-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-bottom: 1.8rem; color: #f7f4ff; font: 700 clamp(2.8rem, 4.5vw, 4.25rem) "Geist", sans-serif; letter-spacing: -.045em; line-height: 1.1; }
+.auth-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; margin-bottom: 0; color: #f7f4ff; font: 650 clamp(2.8rem, 4.5vw, 4rem) "Geist", sans-serif; letter-spacing: .015em; line-height: 1.1; }
 .auth-wordmark img { width: 100%; max-width: 540px; height: auto; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 8px 24px #a35bf448); animation: ryujin-float 5s ease-in-out infinite; }
 .auth-wordmark > div { white-space: nowrap; }
-/* Let the head lead the mark, with the name beginning beneath its neck. */
+/* Anchor the dragon, name, and supporting copy to one shared left edge. */
 .st-key-auth_screen .auth-wordmark {
     width: 100%;
     max-width: 540px;
-    align-items: center;
-    gap: .15rem;
+    align-items: flex-start;
+    gap: .6rem;
     text-align: left;
 }
 .st-key-auth_screen .auth-wordmark > div {
     width: 100%;
-    padding-left: 28%;
+    padding-left: 0;
 }
 .st-key-auth_screen .auth-wordmark img {
     display: block;
     position: relative;
-    left: -12px;
+    left: 0;
 }
 @keyframes ryujin-float {
     0%, 100% { transform: translateY(0); filter: drop-shadow(0 6px 18px #a35bf438); }
@@ -42,15 +42,12 @@
 .auth-eyebrow, .auth-panel-eyebrow { color: #b69ad7; font-size: .61rem; font-weight: 650; letter-spacing: .16em; }
 .auth-eyebrow { display: flex; gap: .55rem; align-items: center; }
 .auth-eyebrow > span { width: 6px; height: 6px; border-radius: 50%; background: #bc91fa; box-shadow: 0 0 14px #b283ee80; }
-h1.auth-headline { font-family: "Geist", sans-serif; font-size: clamp(2.3rem, 3.4vw, 3.15rem) !important; font-weight: 600 !important; line-height: 1.13; letter-spacing: -.065em; margin: 1.15rem 0 1.2rem !important; padding: 0; text-wrap: initial; }
+h1.auth-headline { font-family: "Geist", sans-serif; font-size: clamp(2rem, 2.8vw, 2.6rem) !important; font-weight: 600 !important; line-height: 1.18; letter-spacing: -.045em; margin: .8rem 0 1rem !important; padding: 0; text-wrap: initial; }
 .auth-headline em { font-family: Georgia, serif; font-weight: 400; color: #c3a0ef; letter-spacing: -.055em; }
-.auth-description { color: #a8a2b4; font-size: .88rem; line-height: 1.8; margin-bottom: 1.8rem; }
-.auth-feature-list { display: grid; gap: 1.1rem; }
-.auth-feature-list > div { display: flex; align-items: center; gap: .85rem; }
-.auth-feature-icon { display: grid; place-items: center; flex: 0 0 35px; height: 35px; border-radius: 10px; border: 1px solid #c89cff1c; background: #b984ff0a; color: #c0a0e8; font-size: 1.15rem; }
-.auth-feature-list strong { color: #dfd9e9; font-size: .8rem; font-weight: 500; }
-.auth-feature-list p { margin: .2rem 0 0; color: #888293; font-size: .73rem; line-height: 1.5; }
-.auth-intro-footer { color: #655e72; font-size: .55rem; letter-spacing: .16em; margin-top: 1.7rem; }
+.auth-description { color: #a8a2b4; font-size: .88rem; line-height: 1.8; margin-bottom: 0; }
+.auth-intro-copy { max-width: 490px; margin-top: 1.2rem; padding-top: 1.6rem; border-top: 1px solid #c7a5ee18; }
+.auth-capabilities { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; }
+.auth-capabilities span { color: #c7b7da; font-size: .68rem; padding: .4rem .7rem; border: 1px solid #b794dc26; background: #a576d808; border-radius: 7px; }
 .st-key-auth_panel { position: relative; border: 1px solid #b69cdb24; border-radius: 22px; padding: clamp(1.5rem, 3vw, 2.7rem); background: linear-gradient(150deg,#1c1826e8,#121119fa); box-shadow: 0 24px 75px #00000035, inset 0 1px 0 #ffffff06; }
 .st-key-auth_panel::before { content: ""; position: absolute; left: 22%; right: 22%; top: -1px; height: 1px; background: linear-gradient(90deg, transparent,#bb8ded80,transparent); }
 .st-key-auth_panel h2 { font-family: "Geist",sans-serif; font-size: 1.65rem !important; font-weight: 550; line-height: 1.25; letter-spacing: -.045em; margin: 0 !important; padding: .2rem 0 0; }
@@ -86,11 +83,12 @@ h1.auth-headline { font-family: "Geist", sans-serif; font-size: clamp(2.3rem, 3.
     .stMain:has(.st-key-auth_screen) .stMainBlockContainer { padding: 1.3rem 1.2rem 2rem !important; max-width: 520px !important; }
     .auth-wordmark { flex-direction: column; align-items: flex-start; gap: .9rem; font-size: clamp(1.8rem, 8.2vw, 3rem); margin-bottom: 1rem; }
     .auth-wordmark img { width: 100%; max-width: 430px; height: auto; }
-    .auth-feature-list, .auth-intro-footer { display: none; }
+    .auth-capabilities { display: none; }
     .st-key-auth_screen [data-testid="stHorizontalBlock"] { flex-direction: column; gap: 1.6rem; }
     .st-key-auth_screen [data-testid="stColumn"] { width: 100% !important; flex: 1 1 100% !important; min-width: 0 !important; }
     h1.auth-headline { font-size: 2.65rem !important; margin: .7rem 0 .8rem !important; }
     .auth-description { font-size: .8rem; margin-bottom: 0; }
+    .auth-intro-copy { margin-top: 1rem; padding-top: 1rem; }
     .auth-desktop-break { display: none; }
     .st-key-auth_panel { padding: 1.4rem; border-radius: 18px; }
 }
