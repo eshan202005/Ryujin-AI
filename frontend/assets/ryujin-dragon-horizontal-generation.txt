@@ -1,0 +1,4 @@
+Ryujin login hero artwork
+Tool: built-in image_gen, edit mode, transparent background.
+Final prompt: Recompose the Ryujin purple dragon into a horizontal landscape logo with an upright left-facing head, long serpentine body extending right, and long sweeping tail. Preserve the lavender-white horned head, violet gradients, and crisp vector-like shapes. Entire dragon visible, transparent background, no text or background glow; brand name rendered separately underneath.
+Asset: frontend/assets/ryujin-dragon-horizontal.png

@@ -6,7 +6,7 @@ from utils.auth import (
     AuthError, auth_configured, refresh_session, sign_in, sign_out, sign_up,
     start_session,
 )
-from utils.helpers import LOGO_IMAGE, _image_to_base64
+from utils.helpers import ASSETS_DIR, LOGO_IMAGE, _image_to_base64
 
 
 def _submit(email, password, confirmation=None):
@@ -36,9 +36,12 @@ def _submit(email, password, confirmation=None):
 def render_auth():
     """Show the entrance to Ryujin. No chat history is loaded before login."""
     with st.container(key="auth_screen"):
+        # The wide dragon is for the login hero; compact icons keep the original mark.
+        hero_logo = ASSETS_DIR / "ryujin-dragon-horizontal.png"
+        logo_path = hero_logo if hero_logo.exists() else LOGO_IMAGE
         logo = (
-            f'<img src="data:image/png;base64,{_image_to_base64(LOGO_IMAGE)}" alt="Ryujin dragon">'
-            if LOGO_IMAGE.exists() else '<span aria-hidden="true">✦</span>'
+            f'<img src="data:image/png;base64,{_image_to_base64(logo_path)}" alt="Ryujin dragon">'
+            if logo_path.exists() else '<span aria-hidden="true">✦</span>'
         )
         intro, form = st.columns([1, 1], gap="large", vertical_alignment="center")
         with intro:
